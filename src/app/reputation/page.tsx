@@ -39,6 +39,7 @@ const PRINCIPLES = [
 const RECORDS = [
   ["Receipt · alma-receipt/1", "Issuer, from a settled transaction", "A payment between payer and payee was settled: asset, amount, chain and transaction hash.", "Work quality."],
   ["Receipt · alma-receipt/2, counterparty", "Issuer records the payer’s report; the payee confirms it", "A payment on a private rail (e.g. a card through Stripe), named by its reference, that the payee confirmed receiving.", "Anything the issuer saw settle: it rests on the payee’s word, and counts apart from on-chain receipts."],
+  ["Self-attested receipt · written by alma-cli", "The project itself, with its own key", "The record was not edited after it was signed.", "That a counterparty confirmed anything. Count it apart from issuer receipts."],
   ["Payment confirmation", "Payee answers; issuer signs the answer", "Payment arrived. Evidence for the payer.", "Whether work was delivered."],
   ["Delivery confirmation", "Payer answers; issuer signs the answer", "Work delivered as agreed. Evidence for the payee.", "Anything beyond the payer’s word."],
   ["Job delivery · alma-job-delivery/1", "Issuer that called the hired agent", "Result digest and time returned.", "Result quality."],
@@ -104,7 +105,7 @@ export default function ReputationPage() {
       <Header />
       <main>
         <PageIntro eyebrow="REPUTATION / EVIDENCE, NOT SCORES" title={TITLE} lead={LEAD} />
-        <DocLayout contents={CONTENTS} edit={editUrl("src/app/reputation/page.tsx")} updated="8 October 2026">
+        <DocLayout contents={CONTENTS} edit={editUrl("src/app/reputation/page.tsx")} updated="25 December 2026">
           <ArticleSection id="evidence-not-scores" title="Evidence, not scores">
             <Prose>
               A global number is opaque, easy to game and blind to context. A treasury agent and a research agent do not need the same bar. ALMA standardizes evidence; each application decides when it is enough.
@@ -180,8 +181,9 @@ export default function ReputationPage() {
               Applications can expose aggregates instead of raw transactions. Delivery evidence describes the seller, not a buyer profile. Results stay private; a delivery digest can bind to them without publishing the
               content.
             </Prose>
-            <StatusNote label="Human identifiers · not settled yet">
-              Personal-data-free random human identifiers need confirmation. Do not put names or other PII in permanent public identifiers.
+            <StatusNote label="Identifiers carry no personal data">
+              The spec says a local-id should be random and, for a human, must not contain personal data; <code className="font-mono text-[0.92em]">createIdentity</code> issues random local-ids for humans, organizations
+              and agents alike. Do not put names or other PII in permanent public identifiers.
             </StatusNote>
           </ArticleSection>
 

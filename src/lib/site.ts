@@ -19,7 +19,11 @@ export const VERSIONS = {
 };
 
 /** When @adasouls/alma-core's current version was published to npm. Update with each release. */
-export const CORE_RELEASED = "4 Oct 2026";
+export const CORE_RELEASED = "29 Oct 2026";
+
+/** The verifier lives in its own repository, so its version can't be read from here. Update with each release. */
+export const VERIFIER_URL = "https://github.com/AdaSouls/alma-verifier";
+export const VERIFIER_VERSION = "0.4.1";
 
 export const npmUrl = (name: string) => `https://www.npmjs.com/package/${name}`;
 export const githubPath = (path: string) => `${GITHUB_URL}/tree/develop/${path}`;

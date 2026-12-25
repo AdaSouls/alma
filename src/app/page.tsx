@@ -4,7 +4,7 @@ import { CopyButton } from "@/components/CopyButton";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
 import { ArrowLink, ButtonLink, Card, Eyebrow, Section } from "@/components/ui";
-import { CORE_RELEASED, GITHUB_URL, SPEC, STATUS_LINE, VERSIONS, npmUrl } from "@/lib/site";
+import { CORE_RELEASED, GITHUB_URL, SPEC, STATUS_LINE, VERIFIER_URL, VERSIONS, githubPath, npmUrl } from "@/lib/site";
 
 const INSTALL = "npm install @adasouls/alma-core";
 
@@ -38,10 +38,15 @@ const CREATE_IDENTITY = `import { createIdentity, createDelegation, createRelati
 
 const org = createIdentity({ subjectType: "organization", displayName: "Acme Labs" });
 const agent = createIdentity({ subjectType: "agent", displayName: "Treasury Agent", principal: org.id, controllers: [{ type: "wallet", value: "0x8F12…21C" }] });
-const delegation = createDelegation({ issuer: org.id, subject: agent.id, scope: { capabilities: ["pay"], constraints: { maxTransaction: { USDC: "1000" } } }, expiresAt: "2027-01-01T00:00:00Z" });
+const delegation = createDelegation({ issuer: org.id, subject: agent.id, scope: { capabilities: ["pay"], constraints: { maxTransaction: { USDC: "1000" } } }, expiresAt: "2028-01-01T00:00:00Z" });
 createRelationship({ from: org.id, to: agent.id, type: "delegates", sourceRef: delegation.id });
 recordEvidence({ subject: agent.id, role: "agent", source: { type: "economic-action", reference: "eco_123" }, outcome: "success" });
 console.log(agent.id); // alma:main:agent:… the agent's permanent identifier`;
+
+// Run as published on npm, in an empty folder: the first writes alma.yaml and .alma/, the second prints a verdict.
+const CONNECT = `npx @adasouls/alma-cli connect --org alma:main:org:acme-labs \\
+  --capabilities pay --max-tx USDC=100 --daily USDC=500 --approve-above USDC=50 -y
+npx @adasouls/alma-verifier doctor`;
 
 const FOUNDATIONS = ["W3C Verifiable Credentials", "DIDs", "SD-JWT", "ERC-8004", "AP2", "Verifiable Intent", "CAIP-2/19", "RFC 8785", "RFC 9162", "Ed25519", "MCP"];
 
@@ -171,9 +176,27 @@ export default function HomePage() {
             <CodeBlock label="CREATE AN IDENTITY / TYPESCRIPT" code={CREATE_IDENTITY} wrap />
           </div>
           <ArrowLink href="/developers#verify-receipt">Full receipt verification example in Developers →</ArrowLink>
-          <div className="grid w-full gap-6 md:grid-cols-2">
-            <Card eyebrow="PLANNED BROWSER TOOL" title="ALMA Studio">
-              Create identities, delegations and evidence. Explore a local Soul workspace. No network. No account.
+          <h3 className="text-[23px] leading-[1.15] text-ink">Already running an agent?</h3>
+          <p className="text-lg leading-[1.65] text-ink-soft">
+            One command, run from its folder, gives it an identity, declared limits and a signed history. A second tells you what actually enforces those limits. Both run on your machine. It works for agents that
+            don’t pay, too: declare which governance actions an agent may analyze and which decisions stay with a person.
+          </p>
+          <div className="w-full">
+            <CodeBlock label="CONNECT + VERIFY / NPX" code={CONNECT} wrap />
+          </div>
+          <ArrowLink href="/developers#enforcement">What the verdict means →</ArrowLink>
+          <div className="grid w-full gap-6 md:grid-cols-3">
+            <Card eyebrow="ON NPM / COMMAND LINE" title="ALMA Verifier">
+              <p>Checks an agent’s identity, authority, limits and custody, and answers in one word: unconnected, advisory, custody-enforced or chain-enforced.</p>
+              <p className="mt-5">
+                <ArrowLink href={VERIFIER_URL}>GitHub ↗</ArrowLink>
+              </p>
+            </Card>
+            <Card eyebrow="IN THE REPOSITORY / NOT HOSTED YET" title="ALMA Studio">
+              <p>Create identities, delegations and evidence, and explore a local Soul workspace in the browser. No network. No account. Today you run it from the repository.</p>
+              <p className="mt-5">
+                <ArrowLink href={githubPath("apps/identity-studio")}>Source ↗</ArrowLink>
+              </p>
             </Card>
             <Card eyebrow="PLANNED BROWSER TOOL" title="ALMA Verify">
               Inspect signed receipts, reports and log proofs. Works offline, with issuer keys you choose to trust.
@@ -181,7 +204,8 @@ export default function HomePage() {
           </div>
         </Section>
 
-        <Section>
+        <Section className="flex flex-col gap-8">
+          <Eyebrow>06 / WHO IT’S FOR</Eyebrow>
           <div className="grid gap-6 md:grid-cols-2">
             <Card eyebrow="DEVELOPERS / QUICKSTART" title="Building agents">
               <p>Give your agent an identity, act within delegations, and prove its track record to anyone.</p>

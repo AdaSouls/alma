@@ -5,18 +5,22 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { GITHUB_URL, PAGES, STATUS_LINE } from "@/lib/site";
-import { ButtonLink } from "./ui";
+import { ButtonLink, CONTAINER } from "./ui";
 
-function Brand({ compact }: { compact?: boolean }) {
+function Brand() {
   return (
-    <span className={`flex items-center ${compact ? "gap-2" : "gap-3"}`}>
-      <Link href="/" className={`flex items-center ${compact ? "gap-2" : "gap-3"}`} aria-label="ALMA, home">
-        <Image src="/alma-logo.svg" alt="" width={compact ? 28 : 40} height={compact ? 35 : 50} priority />
-        <span className="text-[28px] leading-none text-ink">ALMA</span>
+    <span className="flex min-h-11 items-center gap-3">
+      <Link href="/" aria-hidden tabIndex={-1}>
+        <Image src="/brand/alma-mark.svg" alt="" width={40} height={40} priority />
       </Link>
-      <a href="https://www.adasouls.io" target="_blank" rel="noreferrer" className="pl-1 pt-2.5 text-[10px] text-ink-soft hover:text-ink">
-        by AdaSouls
-      </a>
+      <span className="flex flex-col">
+        <Link href="/" className="text-xl font-extrabold leading-tight tracking-[-.055em] text-ink" aria-label="ALMA, home">
+          ALMA
+        </Link>
+        <a href="https://www.adasouls.io" target="_blank" rel="noreferrer" className="text-sm font-semibold leading-tight text-ink-soft hover:text-purple-dark">
+          by AdaSouls
+        </a>
+      </span>
     </span>
   );
 }
@@ -38,51 +42,49 @@ export function Header() {
   }, [open]);
 
   return (
-    <header className="sticky top-0 z-30 border-b border-line-soft bg-paper">
-      <div className="mx-auto flex h-[88px] max-w-[1440px] items-center justify-between px-6 lg:px-[72px]">
-        <span className="hidden lg:block">
-          <Brand />
-        </span>
-        <span className="lg:hidden">
-          <Brand compact />
-        </span>
+    <header className="sticky top-0 z-30 border-b border-line bg-white">
+      <div className={`${CONTAINER} flex h-[76px] items-center justify-between gap-5`}>
+        <Brand />
 
-        <nav aria-label="Primary" className="hidden items-center gap-7 lg:flex">
+        <nav aria-label="Primary" className="hidden items-center gap-8 lg:flex">
           {PAGES.map((p) => (
-            <Link key={p.href} href={p.href} aria-current={pathname === p.href ? "page" : undefined} className="text-[13px] text-ink hover:text-violet aria-[current=page]:text-violet">
+            <Link key={p.href} href={p.href} aria-current={pathname === p.href ? "page" : undefined} className="inline-flex min-h-11 items-center text-sm font-bold text-ink-soft hover:text-purple-dark aria-[current=page]:text-purple-dark">
               {p.label}
             </Link>
           ))}
-          <a href={GITHUB_URL} target="_blank" rel="noreferrer" className="text-[13px] text-ink hover:text-violet">
-            GitHub ↗
-          </a>
-          <ButtonLink href="/developers">Get started →</ButtonLink>
         </nav>
 
-        <button type="button" className="lg:hidden" aria-label={open ? "Close navigation" : "Open navigation"} aria-expanded={open} aria-controls="mobile-navigation" onClick={() => setOpen(!open)}>
+        <div className="hidden items-center gap-2 lg:flex">
+          <ButtonLink href={GITHUB_URL} variant="secondary">
+            GitHub ↗
+          </ButtonLink>
+          <ButtonLink href="/developers">Get started →</ButtonLink>
+        </div>
+
+        <button type="button" className="grid size-11 place-items-center rounded-lg hover:bg-lavender lg:hidden" aria-label={open ? "Close navigation" : "Open navigation"} aria-expanded={open} aria-controls="mobile-navigation" onClick={() => setOpen(!open)}>
           <Image src="/icon-menu.svg" alt="" width={24} height={24} />
         </button>
       </div>
 
       {open && (
-        <div id="mobile-navigation" className="fixed inset-x-0 top-[88px] bottom-0 z-30 flex flex-col items-start gap-7 overflow-y-auto bg-paper p-6 lg:hidden">
-          <button type="button" onClick={() => setOpen(false)} className="font-mono text-xs leading-normal text-teal">
+        <div id="mobile-navigation" className="fixed inset-x-0 top-[76px] bottom-0 z-30 flex flex-col items-start gap-6 overflow-y-auto bg-paper px-5 py-6 sm:px-8 lg:hidden">
+          <button type="button" onClick={() => setOpen(false)} className="font-mono text-xs font-semibold uppercase leading-normal tracking-[.14em] text-eyebrow">
             NAVIGATION · CLOSE ×
           </button>
-          <nav aria-label="Primary" className="flex flex-col items-start gap-7">
+          <nav aria-label="Primary" className="flex flex-col items-start gap-5">
             {PAGES.map((p) => (
-              <Link key={p.href} href={p.href} onClick={() => setOpen(false)} aria-current={pathname === p.href ? "page" : undefined} className="text-[26px] text-ink aria-[current=page]:text-violet">
+              <Link key={p.href} href={p.href} onClick={() => setOpen(false)} aria-current={pathname === p.href ? "page" : undefined} className="text-[28px] font-extrabold tracking-[-.055em] text-ink aria-[current=page]:text-purple">
                 {p.label}
               </Link>
             ))}
-            <a href={GITHUB_URL} target="_blank" rel="noreferrer" className="text-[26px] text-ink">
+            <a href={GITHUB_URL} target="_blank" rel="noreferrer" className="text-[28px] font-extrabold tracking-[-.055em] text-ink">
               GitHub ↗
             </a>
           </nav>
-          <Link href="/developers" onClick={() => setOpen(false)} className="rounded-md border border-violet bg-violet px-5 py-3.5 text-sm text-white">
+          <Link href="/developers" onClick={() => setOpen(false)} className="inline-flex min-h-11 items-center rounded-lg bg-purple px-4 py-2.5 text-sm font-extrabold text-white hover:bg-purple-dark">
             Get started →
           </Link>
-          <p className="text-xs leading-[1.65] text-ink-soft">{STATUS_LINE}</p>
+          <p className="font-mono text-xs font-semibold leading-relaxed text-ink-soft">{STATUS_LINE}</p>
         </div>
       )}
     </header>

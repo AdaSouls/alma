@@ -94,7 +94,7 @@ console.log(compiled.counterpartyPolicy.rules.minCompletedTransactions); // 20`;
 const CLI_CONNECT = `npx @adasouls/alma-cli connect --org alma:main:org:acme-labs \\
   --capabilities pay --max-tx USDC=100 --daily USDC=500 --approve-above USDC=50 -y`;
 
-const link = "text-violet hover:underline";
+const link = "font-bold text-violet hover:underline";
 
 function Sources({ npm, github, note }: { npm?: string; github: string; note: string }) {
   return (
@@ -181,7 +181,7 @@ export default function DevelopersPage() {
             <Prose>The manifest package parses and compiles YAML. Keep identity, capabilities and counterparty requirements readable and versioned.</Prose>
             <CodeBlock label="ALMA.YAML / AGENT MANIFEST" code={MANIFEST_YAML} />
             <CodeBlock label="PARSE + COMPILE / TYPESCRIPT" code={MANIFEST_COMPILE} />
-            <p className="text-[13px] leading-[1.65] text-ink-soft">
+            <p className="text-sm leading-relaxed text-ink-soft">
               The thresholds are one application’s choice, not protocol defaults. Compiling produces plain objects and makes no network calls: applying them is the caller’s job. The schema is in{" "}
               <SmartLink href={githubPath("packages/alma-manifest/src")} className={link}>
                 packages/alma-manifest ↗
@@ -206,10 +206,10 @@ export default function DevelopersPage() {
 
           <ArticleSection id="going-further" title="Going further">
             <div className="grid gap-5 md:grid-cols-2">
-              <Card eyebrow="NO ACCOUNT" eyebrowTone="teal" title="Local protocol">
+              <Card eyebrow="NO ACCOUNT" title="Local protocol">
                 Use alma-core to model identity, check delegations and verify evidence. Rank agents with your own rules.
               </Card>
-              <Card eyebrow="OPTIONAL / ADASOULS" eyebrowTone="teal" title="Hosted enforcement">
+              <Card eyebrow="OPTIONAL / ADASOULS" title="Hosted enforcement">
                 Payments, policies, issued receipts and marketplace access through the SDK and the MCP server. @adasouls/sdk v0.5 and @adasouls/mcp v0.4 are on npm. The hosted API is not open yet.
               </Card>
             </div>

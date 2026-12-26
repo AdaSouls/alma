@@ -3,7 +3,7 @@ import { CodeBlock } from "@/components/CodeBlock";
 import { ArticleSection, DocLayout, PageIntro, Prose } from "@/components/Doc";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
-import { ArrowLink, Card, RefTable, SmartLink, StatusNote } from "@/components/ui";
+import { Eyebrow, ArrowLink, Card, RefTable, SmartLink, StatusNote } from "@/components/ui";
 import { editUrl, githubPath } from "@/lib/site";
 
 const TITLE = "How reputation works in ALMA";
@@ -143,7 +143,7 @@ export default function ReputationPage() {
               Signed envelopes enter an append-only Merkle transparency log based on RFC 9162. Signed tree heads commit to a history; inclusion proofs show that a record is in it, and consistency proofs show that one tree
               extends another. Leaves commit signatures and disclose no receipt.
             </Prose>
-            <p className="leading-[1.65] text-ink-soft">Revocation and disputes add attributed records. They do not erase earlier evidence or retroactively rewrite history.</p>
+            <p className="leading-relaxed text-ink-soft">Revocation and disputes add attributed records. They do not erase earlier evidence or retroactively rewrite history.</p>
           </ArticleSection>
 
           <ArticleSection id="independence" title="Independent counterparties">
@@ -166,7 +166,7 @@ export default function ReputationPage() {
           <ArticleSection id="policy" title="Your policy, over the same evidence">
             <Prose>
               Any application can write its own rules over the same evidence; these are one implementation’s, the <code className="font-mono text-sm">counterpartyPolicy</code> fields of{" "}
-              <SmartLink href={githubPath("packages/alma-manifest")} className="text-violet hover:underline">
+              <SmartLink href={githubPath("packages/alma-manifest")} className="font-bold text-violet hover:underline">
                 @adasouls/alma-manifest
               </SmartLink>
               .
@@ -186,18 +186,20 @@ export default function ReputationPage() {
           </ArticleSection>
 
           <ArticleSection id="evidence-chain" title="From delegated authority to a contextual decision">
-            <div className="flex flex-col gap-6 rounded-xl bg-night p-6 shadow-panel sm:p-8">
-              <p className="font-mono text-[11px] text-night-text">EVIDENCE CHAIN / NO GLOBAL SCORE</p>
-              <ol className="flex flex-col gap-3">
+            <div className="overflow-hidden rounded-card border border-line bg-white shadow-panel">
+              <div className="flex min-h-12 items-center border-b border-line bg-surface px-4 sm:px-5">
+              <Eyebrow>EVIDENCE CHAIN / NO GLOBAL SCORE</Eyebrow>
+            </div>
+              <ol className="flex flex-col gap-2.5 p-4 sm:p-5">
                 {CHAIN.map((c) => (
-                  <li key={c.step} className="rounded-md border border-night-line bg-night-raised p-[18px]">
-                    <p className="text-sm leading-[1.7] text-white">{c.step}</p>
-                    <p className="text-xs leading-[1.7] text-night-dim">{c.detail}</p>
+                  <li key={c.step} className="rounded-xl border border-line bg-note p-3.5">
+                    <p className="text-sm font-extrabold text-ink">{c.step}</p>
+                    <p className="mt-1 text-sm leading-relaxed text-ink-soft">{c.detail}</p>
                   </li>
                 ))}
               </ol>
             </div>
-            <p className="text-sm leading-[1.65] text-ink-soft">
+            <p className="text-sm leading-relaxed text-ink-soft">
               A principal delegates scoped authority to an agent. The agent pays or hires; settlement fixes chain, asset, amount and transaction hash. The issuer signs the receipt and records independence. The payee’s payment
               answer benefits the payer; the payer’s delivery answer benefits the payee. Signed records, job result digests and declared reports enter the log. A verifier checks the evidence, then its own policy allows,
               denies, requires proof or requires approval.

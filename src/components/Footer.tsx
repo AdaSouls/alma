@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { GITHUB_URL, SPEC, npmUrl } from "@/lib/site";
+import { CONTAINER } from "./ui";
 
 type FooterLink = { label: string; href: string };
 const external = (href: string) => href.startsWith("http");
@@ -40,26 +41,26 @@ const COLUMNS: { title: string; links: FooterLink[] }[] = [
 
 export function Footer() {
   return (
-    <footer className="bg-surface">
-      <div className="mx-auto flex max-w-[1440px] flex-col gap-10 px-6 py-14 lg:px-[72px]">
+    <footer className="border-t border-line bg-white">
+      <div className={`${CONTAINER} flex flex-col gap-10 py-12`}>
         <div className="flex flex-col gap-10 text-ink-soft lg:flex-row lg:gap-16">
           <div className="lg:w-[300px] lg:shrink-0">
-            <p className="text-[40px] font-semibold leading-[1.7] text-ink">ALMA</p>
-            <p className="mt-6 text-sm leading-[1.7]">Identity is persistent. Authority is delegated. Reputation is earned. Trust is contextual.</p>
+            <p className="text-3xl font-extrabold leading-tight tracking-[-.055em] text-ink">ALMA</p>
+            <p className="mt-3 text-sm leading-relaxed">Identity is persistent. Authority is delegated. Reputation is earned. Trust is contextual.</p>
           </div>
-          <div className="grid flex-1 grid-cols-2 gap-6 text-xs sm:grid-cols-4">
+          <div className="grid flex-1 grid-cols-2 gap-6 text-sm sm:grid-cols-4">
             {COLUMNS.map((column) => (
               <div key={column.title}>
-                <p className="leading-[2.5] text-ink">{column.title}</p>
+                <p className="mb-1 font-mono text-xs font-semibold uppercase leading-[2.3] tracking-[.14em] text-eyebrow">{column.title}</p>
                 <ul>
                   {column.links.map((link) => (
-                    <li key={link.label} className="leading-[2.5]">
+                    <li key={link.label} className="font-semibold leading-[2.3]">
                       {external(link.href) ? (
-                        <a href={link.href} target="_blank" rel="noreferrer" className="hover:text-ink">
+                        <a href={link.href} target="_blank" rel="noreferrer" className="hover:text-purple-dark">
                           {link.label}
                         </a>
                       ) : (
-                        <Link href={link.href} className="hover:text-ink">
+                        <Link href={link.href} className="hover:text-purple-dark">
                           {link.label}
                         </Link>
                       )}
@@ -70,8 +71,8 @@ export function Footer() {
             ))}
           </div>
         </div>
-        <div className="h-px w-full bg-line-soft" />
-        <p className="text-xs leading-[1.65] text-ink-soft">ALMA is an open protocol by AdaSouls · MIT licensed · Draft spec {SPEC}</p>
+        <div className="h-px w-full bg-line" />
+        <p className="text-sm leading-relaxed text-ink-soft">ALMA is an open protocol by AdaSouls · MIT licensed · Draft spec {SPEC}</p>
       </div>
     </footer>
   );

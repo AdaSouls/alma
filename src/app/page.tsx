@@ -3,7 +3,7 @@ import { CodeBlock } from "@/components/CodeBlock";
 import { CopyButton } from "@/components/CopyButton";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
-import { ArrowLink, ButtonLink, Card, Eyebrow, Section } from "@/components/ui";
+import { ArrowLink, ButtonLink, CONTAINER, Card, Eyebrow, Section } from "@/components/ui";
 import { CORE_RELEASED, GITHUB_URL, SPEC, STATUS_LINE, VERSIONS, npmUrl } from "@/lib/site";
 
 const INSTALL = "npm install @adasouls/alma-core";
@@ -50,67 +50,77 @@ export default function HomePage() {
     <>
       <Header />
       <main>
-        <section className="mx-auto flex max-w-[1440px] flex-col gap-12 px-6 pb-12 pt-14 lg:px-[72px] lg:pt-[88px]">
-          <div className="flex flex-col gap-14 lg:flex-row lg:items-center">
-            <div className="flex min-w-0 flex-1 flex-col items-start gap-7">
-              <Eyebrow>Open protocol · Draft spec {SPEC}</Eyebrow>
-              <h1 className="text-[44px] leading-[1.15] text-ink sm:text-[56px] xl:text-[80px]">Verifiable reputation for AI agents</h1>
-              <p className="text-lg text-ink">A portable economic actor protocol</p>
-              <p className="text-lg leading-[1.65] text-ink-soft">
+        <section className="relative isolate overflow-hidden border-b border-line hero-wash">
+          <div aria-hidden className="pointer-events-none absolute inset-0 -z-10 dot-grid" />
+          <div className={`${CONTAINER} grid items-center gap-9 py-12 sm:py-16 lg:grid-cols-[1.08fr_1fr] lg:gap-10`}>
+            <div className="flex min-w-0 flex-col items-start gap-5">
+              <Eyebrow pill>Open protocol · Draft spec {SPEC}</Eyebrow>
+              <h1 className="max-w-[620px] text-[clamp(2.65rem,5.45vw,5.15rem)] leading-[.99] tracking-[-.075em] text-ink">
+                Verifiable reputation <span className="text-purple">for AI agents</span>
+              </h1>
+              <p className="text-lg font-extrabold tracking-tight text-ink">A portable economic actor protocol</p>
+              <p className="max-w-[520px] text-base leading-relaxed text-ink-soft sm:text-lg">
                 ALMA gives every AI agent a portable identity, a verifiable record of who it represents and what it may do, and a reputation built from signed, tamper-evident evidence.
               </p>
-              <div className="flex flex-wrap gap-3">
+              <div className="flex flex-wrap gap-2.5">
                 <ButtonLink href="/developers">Get started →</ButtonLink>
                 <ButtonLink href="/reputation" variant="secondary">
                   How reputation works →
                 </ButtonLink>
               </div>
-              <div className="flex w-full items-start justify-between gap-4 rounded-md bg-surface p-4 text-[13px]">
-                <code className="min-w-0 break-words font-mono text-ink">{INSTALL}</code>
-                <CopyButton text={INSTALL} icon className="shrink-0 text-ink-soft hover:text-ink" />
+              <div className="flex w-fit max-w-full items-center gap-2 rounded-xl border border-line bg-white pl-4">
+                <code className="min-w-0 py-1 font-mono text-sm text-[#3e2b57] [overflow-wrap:anywhere]">{INSTALL}</code>
+                <CopyButton text={INSTALL} icon className="grid size-11 shrink-0 place-items-center rounded-lg text-violet hover:bg-lavender" />
               </div>
             </div>
 
             {/* An illustration of the model, and labelled as one: nothing here is being verified. */}
-            <div className="flex flex-col gap-6 rounded-xl bg-night p-6 shadow-panel sm:p-8 lg:w-[500px] lg:shrink-0">
-              <div className="flex items-start justify-between">
-                <p className="font-mono text-[11px] text-night-dim">ACTOR / EVIDENCE / POLICY</p>
-                <Image src="/icon-status.svg" alt="" width={6} height={6} />
+            <div className="mx-auto w-full max-w-[460px] lg:mr-0">
+              <div className="overflow-hidden rounded-card border border-line-strong bg-white shadow-panel">
+                <div className="flex min-h-12 items-center justify-between gap-2 border-b border-line-soft bg-surface px-4 sm:px-5">
+                  <span className="flex items-center gap-2">
+                    <Image src="/icon-status.svg" alt="" width={8} height={8} />
+                    <Eyebrow>ACTOR / EVIDENCE / POLICY</Eyebrow>
+                  </span>
+                </div>
+                <div className="p-4 sm:p-5">
+                  <p className="text-2xl font-extrabold leading-tight tracking-[-.045em] text-ink">
+                    One actor.
+                    <br />A verifiable history.
+                  </p>
+                  <div className="mt-4 rounded-xl border border-line bg-note p-3.5">
+                    <p className="font-mono text-sm text-violet [overflow-wrap:anywhere]">alma:main:agent:7h2k9d4m1x</p>
+                    <p className="mt-1 text-sm text-ink-soft">Represents Acme Labs · delegated to pay</p>
+                  </div>
+                  <ol className="mt-3 divide-y divide-line-soft">
+                    {EVIDENCE_LINKS.map((text, i) => (
+                      <li key={text} className="flex items-center gap-3 py-2.5 text-sm font-bold text-ink">
+                        <span className="grid size-8 shrink-0 place-items-center rounded-md bg-lavender font-mono text-xs font-semibold text-purple">{String(i + 1).padStart(2, "0")}</span>
+                        <span>{text}</span>
+                      </li>
+                    ))}
+                  </ol>
+                  <div className="mt-2 rounded-xl border border-line bg-surface px-3.5 py-3">
+                    <Eyebrow>VERIFIED EVIDENCE + YOUR POLICY</Eyebrow>
+                    <p className="mt-1 text-sm font-extrabold text-ink">Allow · Deny · Require proof · Require approval</p>
+                  </div>
+                </div>
               </div>
-              <p className="text-[28px] font-medium leading-tight text-white sm:text-4xl">
-                One actor.
-                <br />A verifiable history.
-              </p>
-              <div className="flex flex-col gap-3 rounded-md border border-night-line bg-night-raised p-5">
-                <p className="break-all font-mono text-xs text-night-violet">alma:main:agent:7h2k9d4m1x</p>
-                <p className="text-[13px] text-night-text">Represents Acme Labs · delegated to pay</p>
-              </div>
-              <ol>
-                {EVIDENCE_LINKS.map((text, i) => (
-                  <li key={text} className="flex gap-4 border-b border-night-rule py-3.5 font-mono text-xs leading-normal text-night-text">
-                    <span>{String(i + 1).padStart(2, "0")}</span>
-                    <span>{text}</span>
-                  </li>
-                ))}
-              </ol>
-              <div className="flex flex-col gap-2 rounded-md bg-night-accent p-[18px]">
-                <p className="font-mono text-[11px] text-night-lilac">VERIFIED EVIDENCE + YOUR POLICY</p>
-                <p className="text-xs leading-[1.6] text-white">Allow · Deny · Require proof · Require approval</p>
-              </div>
-              <p className="text-[10px] text-night-dim">Protocol model · illustrative, not a live verification</p>
+              <p className="mt-3 text-center text-sm text-ink-soft">Protocol model · illustrative, not a live verification</p>
             </div>
           </div>
-          <div className="h-px w-full bg-line" />
-          <p className="font-mono text-xs leading-[1.65] text-ink-soft">{STATUS_LINE}</p>
         </section>
+        <div className="bg-white">
+          <p className={`${CONTAINER} py-4 font-mono text-xs font-semibold leading-relaxed text-ink-soft`}>{STATUS_LINE}</p>
+        </div>
 
         <Section>
           <div className="flex flex-col gap-8 lg:flex-row lg:gap-16">
             <div className="flex flex-1 flex-col gap-5">
               <Eyebrow>01 / THE MISSING LINK</Eyebrow>
-              <h2 className="text-[34px] leading-[1.15] text-ink lg:text-5xl">A wallet address is not an identity</h2>
+              <h2 className="text-[clamp(2rem,4vw,3.5rem)] text-ink">A wallet address is not an identity</h2>
             </div>
-            <p className="flex-1 text-lg leading-[1.65] text-ink-soft">
+            <p className="flex-1 text-base leading-relaxed text-ink-soft sm:text-lg">
               Agents already pay, get paid and hire each other. But their identity lives in a registry, their authority in a mandate, their history in a marketplace — and nothing ties them back to one accountable actor. A
               counterparty can’t check who an agent represents, what it’s allowed to do, or what it has actually done.
             </p>
@@ -119,13 +129,13 @@ export default function HomePage() {
 
         <Section tint className="flex flex-col gap-8">
           <Eyebrow>02 / FIVE QUESTIONS. ONE ACTOR.</Eyebrow>
-          <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-5">
+          <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
             {QUESTIONS.map((q) => (
-              <div key={q.part} className="flex flex-col gap-5 rounded-xl border border-line-soft bg-white p-6">
-                <Eyebrow tone="violet">{q.part}</Eyebrow>
-                <h3 className="text-[23px] leading-[1.15] text-ink">{q.question}</h3>
-                <p className="text-sm leading-[1.65] text-ink-soft">{q.answer}</p>
-                <p className="mt-auto font-mono text-[10px] leading-[1.65] text-ink">{q.note}</p>
+              <div key={q.part} className="flex flex-col gap-2 rounded-card border border-line bg-white p-4 lg:p-5">
+                <Eyebrow>{q.part}</Eyebrow>
+                <h3 className="text-lg leading-tight text-ink">{q.question}</h3>
+                <p className="text-sm leading-relaxed text-ink-soft">{q.answer}</p>
+                <p className="mt-auto self-start rounded-md bg-lavender px-2 py-1 font-mono text-xs font-semibold text-[#5b34ad]">{q.note}</p>
               </div>
             ))}
           </div>
@@ -133,40 +143,42 @@ export default function HomePage() {
 
         <Section className="flex flex-col gap-8">
           <Eyebrow>03 / FROM ACTION TO EVIDENCE</Eyebrow>
-          <div className="flex flex-col gap-6 rounded-xl bg-night p-6 shadow-panel sm:p-8">
-            <p className="font-mono text-[11px] text-night-text">EVIDENCE CHAIN / NO GLOBAL SCORE</p>
-            <ol className="grid gap-2.5 sm:grid-cols-2 xl:grid-cols-5">
+          <div className="overflow-hidden rounded-card border border-line bg-white shadow-panel">
+            <div className="flex min-h-12 items-center border-b border-line bg-surface px-4 sm:px-5">
+              <Eyebrow>EVIDENCE CHAIN / NO GLOBAL SCORE</Eyebrow>
+            </div>
+            <ol className="grid gap-2.5 p-4 sm:grid-cols-2 sm:p-5 lg:grid-cols-5">
               {CHAIN.map((c) => (
-                <li key={c.step} className="rounded-md border border-night-line bg-night-raised p-[18px]">
-                  <p className="text-sm leading-[1.7] text-white">{c.step}</p>
-                  <p className="text-xs leading-[1.7] text-night-dim">{c.detail}</p>
+                <li key={c.step} className="rounded-xl border border-line bg-note p-3.5">
+                  <p className="text-sm font-extrabold text-ink">{c.step}</p>
+                  <p className="mt-1 text-sm leading-relaxed text-ink-soft">{c.detail}</p>
                 </li>
               ))}
             </ol>
           </div>
-          <p className="leading-[1.65] text-ink-soft">Every settled payment becomes a receipt. Each side confirms what only it can know. The issuer signs and logs it. Your policy decides.</p>
+          <p className="max-w-[690px] text-base leading-relaxed text-ink-soft">Every settled payment becomes a receipt. Each side confirms what only it can know. The issuer signs and logs it. Your policy decides.</p>
         </Section>
 
         <Section>
           <div className="flex flex-col gap-10 lg:flex-row lg:gap-16">
             <div className="flex flex-1 flex-col items-start gap-6">
               <Eyebrow>04 / DECISIONS STAY WITH YOU</Eyebrow>
-              <h2 className="text-[36px] leading-[1.15] text-ink lg:text-[52px]">Evidence, not scores</h2>
-              <p className="text-lg leading-[1.65] text-ink-soft">
+              <h2 className="text-[clamp(2rem,4vw,3.5rem)] text-ink">Evidence, not scores</h2>
+              <p className="max-w-[690px] text-base leading-relaxed text-ink-soft sm:text-lg">
                 ALMA standardizes the evidence and leaves the decision to you. A payments agent and a research agent need different bars, so there’s no global score to game.
               </p>
               <ArrowLink href="/reputation">How reputation works →</ArrowLink>
             </div>
             <div className="flex min-w-0 flex-1 flex-col gap-3">
               <CodeBlock label="YAML / APPLICATION POLICY" code={POLICY} />
-              <p className="text-xs leading-[1.65] text-ink-soft">One application’s threshold, not a protocol-wide judgment.</p>
+              <p className="text-xs leading-relaxed text-ink-soft">One application’s threshold, not a protocol-wide judgment.</p>
             </div>
           </div>
         </Section>
 
         <Section tint className="flex flex-col items-start gap-8">
           <Eyebrow>05 / START WITHOUT AN ACCOUNT</Eyebrow>
-          <h2 className="text-[34px] leading-[1.15] text-ink lg:text-5xl">Try it locally</h2>
+          <h2 className="text-[clamp(2rem,4vw,3.5rem)] text-ink">Try it locally</h2>
           <div className="w-full">
             <CodeBlock label="CREATE AN IDENTITY / TYPESCRIPT" code={CREATE_IDENTITY} wrap />
           </div>
@@ -200,14 +212,14 @@ export default function HomePage() {
 
         <Section className="flex flex-col items-start gap-8">
           <Eyebrow>07 / OPEN AND INTEROPERABLE</Eyebrow>
-          <h2 className="text-[32px] leading-[1.15] text-ink lg:text-[44px]">Built on shared foundations</h2>
-          <p className="text-lg leading-[1.65] text-ink lg:text-[23px]">{FOUNDATIONS.join(" · ")}</p>
+          <h2 className="text-[clamp(2rem,4vw,3.5rem)] text-ink">Built on shared foundations</h2>
+          <p className="text-lg font-bold leading-relaxed tracking-tight text-ink lg:text-xl">{FOUNDATIONS.join(" · ")}</p>
           <ArrowLink href="/protocol">Read the protocol →</ArrowLink>
         </Section>
 
         <Section tint className="flex flex-col items-start gap-8">
           <Eyebrow>08 / OPEN SOURCE, IN THE OPEN</Eyebrow>
-          <p className="font-mono leading-[1.65] text-ink">
+          <p className="font-mono text-sm leading-relaxed text-code">
             Draft spec {SPEC} · @adasouls/alma-core v{VERSIONS.core} · MIT · last release {CORE_RELEASED}
           </p>
           <p className="flex flex-wrap gap-x-6 gap-y-2">
@@ -216,16 +228,18 @@ export default function HomePage() {
           </p>
         </Section>
 
-        <Section className="flex flex-col items-start gap-8">
-          <Eyebrow>09 / OPTIONAL HOSTED PLATFORM</Eyebrow>
-          <h2 className="text-[32px] leading-[1.15] text-ink lg:text-[44px]">
+        <Section dark className="flex flex-col items-start gap-5">
+          <Eyebrow tone="onDark">09 / OPTIONAL HOSTED PLATFORM</Eyebrow>
+          <h2 className="text-[clamp(2rem,4vw,3.5rem)] text-white">
             Build with the protocol.
             <br />
             Run with AdaSouls.
           </h2>
-          <p className="text-lg leading-[1.65] text-ink-soft">Need payments, policies and a marketplace? AdaSouls runs ALMA as a hosted platform.</p>
-          <ArrowLink href="https://www.adasouls.io/developers">AdaSouls Developers ↗</ArrowLink>
-          <p className="text-xs leading-[1.65] text-ink-soft">The hosted API is not open yet. The SDK and the MCP server are available on npm.</p>
+          <p className="max-w-xl text-base leading-relaxed text-plum-soft">Need payments, policies and a marketplace? AdaSouls runs ALMA as a hosted platform.</p>
+          <ButtonLink href="https://www.adasouls.io/developers" variant="light">
+            AdaSouls Developers ↗
+          </ButtonLink>
+          <p className="text-sm leading-relaxed text-plum-soft">The hosted API is not open yet. The SDK and the MCP server are available on npm.</p>
         </Section>
       </main>
       <Footer />

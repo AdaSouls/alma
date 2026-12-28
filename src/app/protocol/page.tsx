@@ -2,9 +2,8 @@ import type { Metadata } from "next";
 import { CodeBlock } from "@/components/CodeBlock";
 import { ArticleSection, DocLayout, PageIntro, Prose } from "@/components/Doc";
 import { Footer } from "@/components/Footer";
-import { Header } from "@/components/Header";
 import { Definitions, DocList, Mono, PullQuote, Standout, SubHeading } from "@/components/protocol/parts";
-import { Eyebrow, InlineLink, RefTable } from "@/components/ui";
+import { AdaSouls, Eyebrow, InlineLink, RefTable } from "@/components/ui";
 import { SPEC, editUrl } from "@/lib/site";
 import { getVersions } from "@/lib/versions";
 
@@ -28,9 +27,6 @@ const SECTIONS = [
   "The Intent Layer",
   "Revocation & Lifecycle",
   "Interoperability",
-  "Privacy",
-  "Governance & Versioning",
-  "The Minimum Viable Protocol",
 ].map((name, i) => {
   const n = String(i + 1).padStart(2, "0");
   return { id: `s${n}`, label: `${n} ${name}`, title: `${n} / ${name}` };
@@ -112,13 +108,12 @@ const INTENT = `EconomicIntent {
 }`;
 
 export default async function ProtocolPage() {
-  const [missing, principles, model, authority, trust, intent, revocation, interop, privacy, governance, minimum] = SECTIONS;
+  const [missing, principles, model, authority, trust, intent, revocation, interop] = SECTIONS;
   const { core } = await getVersions();
   const status = `Draft spec ${SPEC}. @adasouls/alma-core ${core}. MIT licensed. The GitHub repository is the source of truth.`;
 
   return (
     <>
-      <Header />
       <main>
         <PageIntro eyebrow="PROTOCOL / ALMA — VERSION 0.1, DRAFT 0.2" title={TITLE} lead={LEAD} status={status} />
 
@@ -126,7 +121,7 @@ export default async function ProtocolPage() {
           <div className="flex flex-col gap-4 rounded-card border border-line bg-note p-5">
             <Eyebrow>Summary</Eyebrow>
             <p className="text-base leading-relaxed text-ink">
-              ALMA Protocol by AdaSouls describes an AI agent as an economic actor. It defines who the agent is, who it acts for, what authority it has been given, what it intends to do and what it has done. It does not hold
+              ALMA Protocol by <AdaSouls /> describes an AI agent as an economic actor. It defines who the agent is, who it acts for, what authority it has been given, what it intends to do and what it has done. It does not hold
               funds or decide whether an action is allowed.
             </p>
             <Eyebrow>Reading guide</Eyebrow>
@@ -282,46 +277,6 @@ export default async function ProtocolPage() {
               <strong className="font-semibold">Owns outright:</strong> Subject, Principal, the relationship graph, delegation semantics, the reputation-evidence ontology, and the canonical EconomicIntent shape.{" "}
               <strong className="font-semibold">Stays out of:</strong> checkout/payment semantics, custody, on-chain execution, and a universal reputation score.
             </Prose>
-          </ArticleSection>
-
-          <ArticleSection id={privacy.id} title={privacy.title}>
-            <Prose>
-              An ALMA identifier is not, by itself, personally identifying — it reveals a subject type and a namespace, nothing more. Display metadata, the relationship graph, and credential claims are separately
-              access-scoped.
-            </Prose>
-          </ArticleSection>
-
-          <ArticleSection id={governance.id} title={governance.title}>
-            <Prose>
-              The protocol versions independently as <Mono>alma/v1</Mono>, <Mono>alma/v2</Mono>, decoupled from any implementation&apos;s release cycle. A version change requires a written rationale and a migration path.
-            </Prose>
-            <Prose>
-              A proposal to expand ALMA&apos;s scope must pass §02&apos;s test — <em>own the model, not the infrastructure</em> — before a version bump is considered.
-            </Prose>
-          </ArticleSection>
-
-          <ArticleSection id={minimum.id} title={minimum.title}>
-            <Prose>A first, implementable version needs, in order:</Prose>
-            <DocList ordered>
-              <li>
-                <strong className="font-semibold">Identifiers and Subjects</strong> — immutable once issued, with a controller/binding list from day one.
-              </li>
-              <li>
-                <strong className="font-semibold">Delegation</strong> — single-level grants first, with a pluggable proof reference.
-              </li>
-              <li>
-                <strong className="font-semibold">The relationship graph</strong>, limited at first to <Mono>owns</Mono>, <Mono>represents</Mono>, <Mono>delegates</Mono>, <Mono>transacted_with</Mono>.
-              </li>
-              <li>
-                <strong className="font-semibold">ReputationEvidence</strong> as an append-only record — no scoring from day one.
-              </li>
-              <li>
-                <strong className="font-semibold">EconomicIntent</strong> as ALMA&apos;s canonical semantic object — native representation first, resolvers for AP2/VI as natural follow-ons.
-              </li>
-              <li>
-                <strong className="font-semibold">Revocation</strong> — immediate and non-retroactive from the start.
-              </li>
-            </DocList>
           </ArticleSection>
         </DocLayout>
       </main>

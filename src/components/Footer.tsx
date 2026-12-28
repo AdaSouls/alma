@@ -1,6 +1,6 @@
 import Link from "next/link";
-import { ADASOULS_URL, CHANGELOG_URL, DISAMBIGUATION, GITHUB_URL, ISSUES_URL, SPEC_URL, npmUrl } from "@/lib/site";
-import { ArrowIcon, CONTAINER } from "./ui";
+import { CHANGELOG_URL, DISAMBIGUATION, GITHUB_URL, ISSUES_URL, SPEC_URL, npmUrl } from "@/lib/site";
+import { AdaSouls, ArrowIcon, CONTAINER, Linked } from "./ui";
 
 type FooterLink = { label: string; href: string };
 const external = (href: string) => href.startsWith("http");
@@ -30,13 +30,6 @@ const COLUMNS: { title: string; links: FooterLink[] }[] = [
       { label: "Issues", href: ISSUES_URL },
     ],
   },
-  {
-    title: "AdaSouls",
-    links: [
-      { label: "adasouls.io", href: ADASOULS_URL },
-      { label: "Developers", href: `${ADASOULS_URL}/developers` },
-    ],
-  },
 ];
 
 export function Footer() {
@@ -48,7 +41,7 @@ export function Footer() {
             <p className="text-3xl font-extrabold leading-tight tracking-[-.055em] text-ink">ALMA</p>
             <p className="mt-3 text-sm leading-relaxed">Identity is persistent. Authority is delegated. Reputation is earned. Trust is contextual.</p>
           </div>
-          <div className="grid flex-1 grid-cols-2 gap-6 text-sm sm:grid-cols-4">
+          <div className="grid flex-1 grid-cols-2 gap-6 text-sm sm:grid-cols-3">
             {COLUMNS.map((column) => (
               <div key={column.title}>
                 <p className="mb-1 font-mono text-xs font-semibold uppercase leading-[2.3] tracking-[.14em] text-eyebrow">{column.title}</p>
@@ -73,9 +66,9 @@ export function Footer() {
           </div>
         </div>
         <div className="h-px w-full bg-line" />
-        <p className="text-sm leading-relaxed text-ink-soft">ALMA Protocol is an open protocol by AdaSouls. MIT licensed.
+        <p className="text-sm leading-relaxed text-ink-soft">ALMA Protocol is an open protocol by <AdaSouls />. MIT licensed.
           <br />
-          {DISAMBIGUATION}
+          <Linked text={DISAMBIGUATION} />
         </p>
       </div>
     </footer>

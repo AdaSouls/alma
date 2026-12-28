@@ -2,8 +2,7 @@ import Image from "next/image";
 import { CodeBlock } from "@/components/CodeBlock";
 import { CopyButton } from "@/components/CopyButton";
 import { Footer } from "@/components/Footer";
-import { Header } from "@/components/Header";
-import { ArrowIcon, ArrowLink, Arrows, ButtonLink, CONTAINER, Card, CheckIcon, Eyebrow, Faq, type FaqItem, InlineLink, JsonLd, Section, faqJsonLd } from "@/components/ui";
+import { AdaSouls, ArrowIcon, ArrowLink, Arrows, ButtonLink, CONTAINER, Card, CheckIcon, Eyebrow, Faq, type FaqItem, InlineLink, JsonLd, Section, faqJsonLd } from "@/components/ui";
 import { ADASOULS_SERVICES_URL, ADASOULS_TEAMS_URL, CHANGELOG_URL, GITHUB_URL, ISSUES_URL, SITE_DESCRIPTION, SITE_NAME, SITE_URL, SPEC, SPEC_URL, VERIFIER_PACKAGE, VERIFIER_URL, npmUrl } from "@/lib/site";
 import { getVersions, statusLine } from "@/lib/versions";
 
@@ -88,13 +87,16 @@ export default async function HomePage() {
     <>
       <JsonLd data={JSON_LD} />
       <JsonLd data={faqJsonLd(FAQ)} />
-      <Header />
       <main>
         <section className="relative isolate overflow-hidden border-b border-line hero-wash">
           <div aria-hidden className="pointer-events-none absolute inset-0 -z-10 dot-grid" />
           <div className={`${CONTAINER} grid items-center gap-9 py-12 sm:py-16 lg:grid-cols-[1.08fr_1fr] lg:gap-10`}>
             <div className="flex min-w-0 flex-col items-start gap-5">
-              <Eyebrow pill>ALMA Protocol by AdaSouls · Open source · MIT</Eyebrow>
+              <Eyebrow pill>
+                <span>
+                  ALMA Protocol by <AdaSouls /> · Open source · MIT
+                </span>
+              </Eyebrow>
               <h1 className="max-w-[620px] text-[clamp(2.65rem,5.45vw,5.15rem)] leading-[.99] tracking-[-.075em] text-ink">
                 Portable spending authority <span className="text-purple">for AI agents</span>
               </h1>
@@ -267,7 +269,9 @@ export default async function HomePage() {
           </div>
           <div className="grid w-full gap-6 md:grid-cols-3">
             <Card title="Running several agents that pay">
-              <p>Put all of them under one spending policy with AdaSouls.</p>
+              <p>
+                Put all of them under one spending policy with <AdaSouls />.
+              </p>
               <p className="mt-3">
                 <ArrowLink href={ADASOULS_SERVICES_URL}>adasouls.io/services</ArrowLink>
               </p>
@@ -334,10 +338,10 @@ export default async function HomePage() {
           <h2 className="text-[clamp(2rem,4vw,3.5rem)] text-white">
             Build with the protocol.
             <br />
-            Run with AdaSouls.
+            Run with <AdaSouls />.
           </h2>
           <p className="max-w-xl text-base leading-relaxed text-plum-soft">
-            ALMA is free to use on its own. AdaSouls is the hosted control layer built on it: one spending policy for all your agents, enforced across your wallets and providers. The hosted API is not open yet.
+            ALMA is free to use on its own. <AdaSouls /> is the hosted control layer built on it: one spending policy for all your agents, enforced across your wallets and providers. The hosted API is not open yet.
           </p>
           <ButtonLink href={ADASOULS_TEAMS_URL} variant="light">
             AdaSouls for teams

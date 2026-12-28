@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Fragment, type ReactNode } from "react";
+import { ADASOULS_URL } from "@/lib/site";
 
 const isExternal = (href: string) => href.startsWith("http");
 
@@ -14,6 +15,25 @@ export function SmartLink({ href, className, children }: { href: string; classNa
       {children}
     </Link>
   );
+}
+
+/** The company name, linked to its site wherever running text mentions it. It takes the colour of the text around it. */
+export function AdaSouls() {
+  return (
+    <a href={ADASOULS_URL} target="_blank" rel="noreferrer" className="underline decoration-current/30 underline-offset-[0.2em] hover:decoration-current">
+      AdaSouls
+    </a>
+  );
+}
+
+/** A piece of text with every "AdaSouls" in it linked. */
+export function Linked({ text }: { text: string }) {
+  return text.split("AdaSouls").map((part, i) => (
+    <Fragment key={i}>
+      {i > 0 && <AdaSouls />}
+      {part}
+    </Fragment>
+  ));
 }
 
 /** The width every band of a page is held to. */
@@ -168,8 +188,12 @@ export function Faq({ items }: { items: FaqItem[] }) {
     <dl className="w-full overflow-hidden rounded-card border border-line bg-white">
       {items.map((item, i) => (
         <div key={item.q} className={`px-5 py-5 ${i > 0 ? "border-t border-line-soft" : ""}`}>
-          <dt className="text-lg font-extrabold leading-snug tracking-tight text-ink">{item.q}</dt>
-          <dd className="mt-1.5 max-w-[760px] text-base leading-relaxed text-ink-soft">{item.a}</dd>
+          <dt className="text-lg font-extrabold leading-snug tracking-tight text-ink">
+            <Linked text={item.q} />
+          </dt>
+          <dd className="mt-1.5 max-w-[760px] text-base leading-relaxed text-ink-soft">
+            <Linked text={item.a} />
+          </dd>
         </div>
       ))}
     </dl>

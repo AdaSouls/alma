@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import { CodeBlock } from "@/components/CodeBlock";
 import { ArticleSection, DocLayout, PageIntro, Prose } from "@/components/Doc";
 import { Footer } from "@/components/Footer";
-import { Header } from "@/components/Header";
 import { ArrowIcon, ArrowLink, Arrows, ButtonLink, Card, CheckIcon, Eyebrow, Faq, type FaqItem, InlineLink, JsonLd, RefTable, Section, StatusNote, faqJsonLd } from "@/components/ui";
 import { ADASOULS_TEAMS_URL, editUrl, githubPath } from "@/lib/site";
 
@@ -116,7 +115,6 @@ console.log(included, same); // true true`;
 export default function ReputationPage() {
   return (
     <>
-      <Header />
       <main>
         <JsonLd data={faqJsonLd(FAQ)} />
         <PageIntro eyebrow="The layer after spending authority" title={TITLE} lead={LEAD} extra={FRAMING} />

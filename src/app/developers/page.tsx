@@ -3,9 +3,8 @@ import type { ReactNode } from "react";
 import { CodeBlock } from "@/components/CodeBlock";
 import { ArticleSection, DocLayout, PageIntro, Prose } from "@/components/Doc";
 import { Footer } from "@/components/Footer";
-import { Header } from "@/components/Header";
-import { ButtonLink, Faq, type FaqItem, InlineLink, JsonLd, RefTable, StatusNote, faqJsonLd } from "@/components/ui";
-import { ADASOULS_TEAMS_URL, GITHUB_URL, ISSUES_URL, SPEC_URL, VERIFIER_PACKAGE, VERIFIER_URL, editUrl, githubPath, npmUrl } from "@/lib/site";
+import { Faq, type FaqItem, InlineLink, JsonLd, RefTable, StatusNote, faqJsonLd } from "@/components/ui";
+import { GITHUB_URL, ISSUES_URL, SPEC_URL, VERIFIER_PACKAGE, VERIFIER_URL, editUrl, githubPath, npmUrl } from "@/lib/site";
 import { type Versions, getVersions } from "@/lib/versions";
 
 const TITLE = "Build with ALMA Protocol";
@@ -24,7 +23,6 @@ const CONTENTS = [
   { id: "manifest", label: "Manifest" },
   { id: "packages", label: "Packages" },
   { id: "api-reference", label: "API reference" },
-  { id: "going-further", label: "Going further" },
   { id: "contributing", label: "Contributing" },
   { id: "faq", label: "FAQ" },
 ];
@@ -161,7 +159,6 @@ export default async function DevelopersPage() {
   return (
     <>
       <JsonLd data={faqJsonLd(FAQ)} />
-      <Header />
       <main>
         <PageIntro eyebrow="DEVELOPERS / START LOCALLY" title={TITLE} lead={LEAD} />
         <DocLayout contents={CONTENTS} edit={editUrl("src/app/developers/page.tsx")} updated="28 December 2026">
@@ -208,18 +205,6 @@ export default async function DevelopersPage() {
               There is no generated API reference yet. Until there is, read the exported types in{" "}
               <InlineLink href={`${GITHUB_URL}/blob/develop/packages/alma-core/src/index.ts`}>alma-core’s source</InlineLink>, each package’s README, and the <InlineLink href={SPEC_URL}>draft spec</InlineLink>.
             </StatusNote>
-          </ArticleSection>
-
-          <ArticleSection id="going-further" title="From the protocol to enforcement">
-            <Prose>
-              The local library describes authority and verifies evidence. To have limits enforced across wallets and providers for a whole team, use the hosted AdaSouls layer. It is on a waitlist.
-            </Prose>
-            <p>
-              <ButtonLink href={ADASOULS_TEAMS_URL}>AdaSouls for teams</ButtonLink>
-            </p>
-            <p className="text-sm leading-relaxed text-ink-soft">
-              @adasouls/sdk {versions.sdk} and @adasouls/mcp {versions.mcp} are on npm. The hosted API is not open yet.
-            </p>
           </ArticleSection>
 
           <ArticleSection id="contributing" title="Contribute to the protocol">

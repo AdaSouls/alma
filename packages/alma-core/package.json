@@ -1,7 +1,7 @@
 {
   "name": "@adasouls/alma-core",
   "version": "0.10.0",
-  "description": "ALMA protocol core: identifiers, Subject/Principal identity, delegation, credentials, the relationship graph, and reputation evidence.",
+  "description": "Core library of ALMA Protocol by AdaSouls: agent identity, scoped spending delegation, receipts and transparency log.",
   "type": "module",
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",

@@ -4,16 +4,17 @@ import { ArticleSection, DocLayout, PageIntro, Prose } from "@/components/Doc";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
 import { Definitions, DocList, Mono, PullQuote, Standout, SubHeading } from "@/components/protocol/parts";
-import { RefTable } from "@/components/ui";
-import { editUrl } from "@/lib/site";
+import { Eyebrow, InlineLink, RefTable } from "@/components/ui";
+import { SPEC, editUrl } from "@/lib/site";
+import { getVersions } from "@/lib/versions";
 
-const TITLE = "An identity, trust, and intent protocol for autonomous economic agents";
+const TITLE = "ALMA Protocol: identity, authority and intent for autonomous economic agents";
 const LEAD =
   "Who is this agent? Can it be trusted? What does it actually want to do? — three questions the infrastructure that lets agents move money has never had to answer, until it had to.";
 
 export const metadata: Metadata = {
-  title: TITLE,
-  description: LEAD,
+  title: { absolute: "ALMA Protocol specification · Identity, authority and intent for AI agents" },
+  description: "The ALMA Protocol specification by AdaSouls: subjects and principals, delegations that carry spending authority, evidence, economic intent and revocation. Draft alma/v1, MIT.",
   alternates: { canonical: "/protocol" },
 };
 
@@ -30,7 +31,6 @@ const SECTIONS = [
   "Privacy",
   "Governance & Versioning",
   "The Minimum Viable Protocol",
-  "Conclusion",
 ].map((name, i) => {
   const n = String(i + 1).padStart(2, "0");
   return { id: `s${n}`, label: `${n} ${name}`, title: `${n} / ${name}` };
@@ -111,16 +111,38 @@ const INTENT = `EconomicIntent {
   representation:      { format: "ap2-mandate" | "verifiable-intent" | "alma-native", reference: ... }
 }`;
 
-export default function ProtocolPage() {
-  const [missing, principles, model, authority, trust, intent, revocation, interop, privacy, governance, minimum, conclusion] = SECTIONS;
+export default async function ProtocolPage() {
+  const [missing, principles, model, authority, trust, intent, revocation, interop, privacy, governance, minimum] = SECTIONS;
+  const { core } = await getVersions();
+  const status = `Draft spec ${SPEC}. @adasouls/alma-core ${core}. MIT licensed. The GitHub repository is the source of truth.`;
 
   return (
     <>
       <Header />
       <main>
-        <PageIntro eyebrow="PROTOCOL / ALMA — VERSION 0.1, DRAFT 0.2" title={TITLE} lead={LEAD} />
+        <PageIntro eyebrow="PROTOCOL / ALMA — VERSION 0.1, DRAFT 0.2" title={TITLE} lead={LEAD} status={status} />
 
-        <DocLayout contents={SECTIONS} edit={editUrl("src/app/protocol/page.tsx")} updated="8 October 2026">
+        <DocLayout contents={SECTIONS} edit={editUrl("src/app/protocol/page.tsx")} updated="28 December 2026">
+          <div className="flex flex-col gap-4 rounded-card border border-line bg-note p-5">
+            <Eyebrow>Summary</Eyebrow>
+            <p className="text-base leading-relaxed text-ink">
+              ALMA Protocol by AdaSouls describes an AI agent as an economic actor. It defines who the agent is, who it acts for, what authority it has been given, what it intends to do and what it has done. It does not hold
+              funds or decide whether an action is allowed.
+            </p>
+            <Eyebrow>Reading guide</Eyebrow>
+            <DocList>
+              <li>
+                For spending limits and authority, start at <InlineLink href="#s04">section 04</InlineLink>.
+              </li>
+              <li>
+                For receipts and reputation, read <InlineLink href="#s05">section 05</InlineLink>.
+              </li>
+              <li>
+                For what ALMA leaves to wallets and platforms, read sections <InlineLink href="#s02">02</InlineLink> and <InlineLink href="#s06">06</InlineLink>.
+              </li>
+            </DocList>
+          </div>
+
           <ArticleSection id={missing.id} title={missing.title}>
             <Standout>A wallet address is not an identity.</Standout>
             <Prose>
@@ -178,6 +200,10 @@ export default function ProtocolPage() {
             <SubHeading>4.1 — Delegation</SubHeading>
             <Prose>
               A <strong className="font-semibold">Delegation</strong> is a directed grant of authority: an issuer grants a subject the right to act within a defined scope.
+            </Prose>
+            <Prose>
+              A delegation is how spending authority is expressed in ALMA. It names the capability, such as pay or swap, the limits on it, such as a maximum per transaction in a given asset, and when it expires. A sub-grant
+              can only narrow the authority above it. The delegation states the authority. Enforcement is done by the wallet, custodian or chain bound to the agent.
             </Prose>
             <CodeBlock label="DELEGATION / ILLUSTRATIVE" code={DELEGATION} />
             <Prose>
@@ -296,16 +322,6 @@ export default function ProtocolPage() {
                 <strong className="font-semibold">Revocation</strong> — immediate and non-retroactive from the start.
               </li>
             </DocList>
-          </ArticleSection>
-
-          <ArticleSection id={conclusion.id} title={conclusion.title}>
-            <Standout>
-              Agents are going to keep getting better at doing economically meaningful things. The open question is whether the systems around them can say, honestly and verifiably, who did it, on whose authority, and
-              whether it was actually what they intended.
-            </Standout>
-            <Prose>
-              ALMA turns fragmented identity, authority, and economic evidence into a persistent economic actor — as a protocol, not as a proprietary feature of whichever platform an agent happens to be using this month.
-            </Prose>
           </ArticleSection>
         </DocLayout>
       </main>

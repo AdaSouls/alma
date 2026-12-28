@@ -1,7 +1,7 @@
 {
   "name": "@adasouls/alma-cli",
   "version": "0.2.0",
-  "description": "Command-line onboarding for the ALMA protocol: give a working agent an identity, declared limits and a signed history from the terminal.",
+  "description": "Give an existing AI agent an ALMA identity and spending limits from the command line.",
   "type": "module",
   "bin": {
     "alma": "./dist/bin.js"

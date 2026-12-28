@@ -1,9 +1,10 @@
 import type { ReactNode } from "react";
-import { STATUS_LINE } from "@/lib/site";
-import { CONTAINER, Eyebrow } from "./ui";
+import { statusLine } from "@/lib/versions";
+import { ArrowIcon, CONTAINER, Eyebrow } from "./ui";
 
-/** The top of a documentation page: where you are, the title, a lead paragraph, the status line. */
-export function PageIntro({ eyebrow, title, lead, status = STATUS_LINE }: { eyebrow: string; title: string; lead: ReactNode; status?: string }) {
+/** The top of a documentation page: where you are, the title, a lead paragraph, an optional second one, the status line. */
+export async function PageIntro({ eyebrow, title, lead, extra, status }: { eyebrow: string; title: string; lead: ReactNode; extra?: ReactNode; status?: string }) {
+  const line = status ?? (await statusLine());
   return (
     <div className="relative isolate overflow-hidden border-b border-line hero-wash">
       <div aria-hidden className="pointer-events-none absolute inset-0 -z-10 dot-grid" />
@@ -12,7 +13,8 @@ export function PageIntro({ eyebrow, title, lead, status = STATUS_LINE }: { eyeb
         <h1 className="max-w-[900px] text-[40px] tracking-[-.07em] text-ink lg:text-[64px]">{title}</h1>
         <div className="flex max-w-[760px] flex-col gap-4 leading-relaxed text-ink-soft">
           <p className="text-base sm:text-lg">{lead}</p>
-          <p className="font-mono text-xs font-semibold">{status}</p>
+          {extra && <p className="text-base sm:text-lg">{extra}</p>}
+          <p className="font-mono text-xs font-semibold">{line}</p>
         </div>
       </div>
     </div>
@@ -44,8 +46,9 @@ export function DocLayout({ contents, edit, updated, children }: { contents: Doc
           ))}
         </ul>
         <div className="h-px w-full bg-line" />
-        <a href={edit} target="_blank" rel="noreferrer" className="text-sm font-extrabold leading-normal text-violet hover:underline">
-          Edit on GitHub ↗
+        <a href={edit} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1.5 text-sm font-extrabold leading-normal text-violet hover:underline">
+          Edit on GitHub
+          <ArrowIcon external />
         </a>
         <p className="text-xs leading-relaxed text-ink-soft">Draft · {updated}. The repository is the source of truth.</p>
       </nav>

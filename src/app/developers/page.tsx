@@ -4,26 +4,29 @@ import { CodeBlock } from "@/components/CodeBlock";
 import { ArticleSection, DocLayout, PageIntro, Prose } from "@/components/Doc";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
-import { ArrowLink, Card, RefTable, SmartLink, StatusNote } from "@/components/ui";
-import { GITHUB_URL, VERSIONS, editUrl, githubPath, npmUrl } from "@/lib/site";
+import { ButtonLink, Faq, type FaqItem, InlineLink, JsonLd, RefTable, StatusNote, faqJsonLd } from "@/components/ui";
+import { ADASOULS_TEAMS_URL, GITHUB_URL, ISSUES_URL, SPEC_URL, VERIFIER_PACKAGE, VERIFIER_URL, editUrl, githubPath, npmUrl } from "@/lib/site";
+import { type Versions, getVersions } from "@/lib/versions";
 
-const TITLE = "Build with ALMA";
-const LEAD = "The protocol libraries are open source (MIT), run in Node and browsers, make no network calls and need no account.";
+const TITLE = "Build with ALMA Protocol";
+const LEAD = "Give an agent an identity, a spending delegation and receipts anyone can verify. Everything on this page runs locally.";
 
 export const metadata: Metadata = {
-  title: TITLE,
-  description: LEAD,
+  title: { absolute: "Build with ALMA Protocol · Spending authority, receipts and manifests" },
+  description: "Give an AI agent an identity, a spending delegation and verifiable receipts with the open-source ALMA packages. Runs locally, no account.",
   alternates: { canonical: "/developers" },
 };
 
 const CONTENTS = [
   { id: "quickstart", label: "Quickstart" },
+  { id: "connect", label: "Connect an existing agent" },
   { id: "verify-receipt", label: "Verify a receipt" },
-  { id: "packages", label: "Packages" },
   { id: "manifest", label: "Manifest" },
+  { id: "packages", label: "Packages" },
   { id: "api-reference", label: "API reference" },
   { id: "going-further", label: "Going further" },
   { id: "contributing", label: "Contributing" },
+  { id: "faq", label: "FAQ" },
 ];
 
 const PROTOCOL_REPO = "https://github.com/AdaSouls/protocol";
@@ -94,67 +97,77 @@ console.log(compiled.counterpartyPolicy.rules.minCompletedTransactions); // 20`;
 const CLI_CONNECT = `npx @adasouls/alma-cli connect --org alma:main:org:acme-labs \\
   --capabilities pay --max-tx USDC=100 --daily USDC=500 --approve-above USDC=50 -y`;
 
-const link = "font-bold text-violet hover:underline";
+const FAQ: FaqItem[] = [
+  { q: "Do I need an account?", a: "No." },
+  { q: "Does the library make network calls?", a: "No. The core library works offline." },
+  { q: "Where do spending limits live?", a: "In the delegation. Enforcement happens in the wallet, custodian or chain you connect." },
+  { q: "Can I use ALMA with a wallet AdaSouls has no adapter for?", a: "Yes. The protocol is independent of custody and execution. You write the binding." },
+];
 
 function Sources({ npm, github, note }: { npm?: string; github: string; note: string }) {
   return (
     <>
       {npm && (
         <>
-          <SmartLink href={npmUrl(npm)} className={link}>
-            npm ↗
-          </SmartLink>
+          <InlineLink href={npmUrl(npm)}>npm</InlineLink>
           {" · "}
         </>
       )}
-      <SmartLink href={github} className={link}>
-        GitHub ↗
-      </SmartLink>
+      <InlineLink href={github}>GitHub</InlineLink>
       {` · ${note}`}
     </>
   );
 }
 
-const PACKAGES: ReactNode[][] = [
+/** The package table. Each version is the one npm lists as latest when the site is built. */
+const packages = (v: Versions): ReactNode[][] => [
   [
     "@adasouls/alma-core",
     "Protocol identifiers, identities, delegation, credentials, relationships, evidence, receipts, signatures, reports, deliveries and log.",
-    <Sources key="s" npm="@adasouls/alma-core" github={githubPath("packages/alma-core")} note={`v${VERSIONS.core}`} />,
+    <Sources key="s" npm="@adasouls/alma-core" github={githubPath("packages/alma-core")} note={v.core} />,
   ],
   [
     "@adasouls/alma-credentials",
     "The interface a credential verifier implements. The verifier it ships is a stub with no cryptography: its “verified” is not a verification claim.",
-    <Sources key="s" npm="@adasouls/alma-credentials" github={githubPath("packages/alma-credentials")} note={`v${VERSIONS.credentials}`} />,
+    <Sources key="s" npm="@adasouls/alma-credentials" github={githubPath("packages/alma-credentials")} note={v.credentials} />,
   ],
   [
     "@adasouls/alma-manifest",
     "YAML schema, parser and compiler.",
-    <Sources key="s" npm="@adasouls/alma-manifest" github={githubPath("packages/alma-manifest")} note={`v${VERSIONS.manifest}`} />,
+    <Sources key="s" npm="@adasouls/alma-manifest" github={githubPath("packages/alma-manifest")} note={v.manifest} />,
   ],
   [
     "@adasouls/alma-cli",
     "The command line: gives a working agent an identity, declared limits and a signed history, in its own folder. Nothing leaves the machine.",
-    <Sources key="s" npm="@adasouls/alma-cli" github={githubPath("packages/cli")} note={`v${VERSIONS.cli}`} />,
+    <Sources key="s" npm="@adasouls/alma-cli" github={githubPath("packages/cli")} note={v.cli} />,
+  ],
+  [
+    VERIFIER_PACKAGE,
+    "ALMA Verifier. Command-line tool that checks an agent’s identity, authority, limits and custody, and reports what actually enforces them: a guard in the agent process, the custody service, or the chain.",
+    <Sources key="s" npm={VERIFIER_PACKAGE} github={VERIFIER_URL} note={`${v.verifier}, separate repository`} />,
   ],
   [
     "@adasouls/protocol",
     "Solidity AlmaAnchorRegistry: optional on-chain anchors for ALMA identifiers. No deployment addresses are published yet.",
-    <Sources key="s" npm="@adasouls/protocol" github={PROTOCOL_REPO} note="v0.1.0, separate repository" />,
+    <Sources key="s" npm="@adasouls/protocol" github={PROTOCOL_REPO} note={`${v.protocol}, separate repository`} />,
   ],
 ];
 
 const Code = ({ children }: { children: ReactNode }) => <code className="break-words font-mono text-[0.92em]">{children}</code>;
 
-export default function DevelopersPage() {
+export default async function DevelopersPage() {
+  const versions = await getVersions();
+
   return (
     <>
+      <JsonLd data={faqJsonLd(FAQ)} />
       <Header />
       <main>
         <PageIntro eyebrow="DEVELOPERS / START LOCALLY" title={TITLE} lead={LEAD} />
-        <DocLayout contents={CONTENTS} edit={editUrl("src/app/developers/page.tsx")} updated="8 October 2026">
-          <ArticleSection id="quickstart" eyebrow="QUICKSTART / #QUICKSTART" title="An identity in a few lines">
+        <DocLayout contents={CONTENTS} edit={editUrl("src/app/developers/page.tsx")} updated="28 December 2026">
+          <ArticleSection id="quickstart" eyebrow="QUICKSTART / #QUICKSTART" title="An agent with spending authority in a few lines">
+            <Prose>Install the core library, then create an organization, an agent and a delegation that caps what the agent may spend.</Prose>
             <CodeBlock label="INSTALL / NPM" code={INSTALL} />
-            <Prose>Create an accountable principal, give an agent a persistent identity, delegate narrowly and record evidence.</Prose>
             <CodeBlock label="IDENTITY + AUTHORITY / TYPESCRIPT" code={IDENTITY} />
             <StatusNote label="Identifier segment">
               <Code>createIdentity</Code> writes the <Code>organization</Code> segment. Some examples in the repository write <Code>org</Code>: the parser accepts it as a short form of the same subject type, and keeps the
@@ -162,8 +175,13 @@ export default function DevelopersPage() {
             </StatusNote>
           </ArticleSection>
 
-          <ArticleSection id="verify-receipt" title="Sign and verify a receipt">
-            <Prose>Generate a local test key, bind the issuer’s signature to the exact statement digest, then verify it against an explicitly trusted keyset.</Prose>
+          <ArticleSection id="connect" title="Put limits on an agent you already run">
+            <Prose>The command-line tool gives an existing agent an identity and spending limits without changing its code.</Prose>
+            <CodeBlock label="CLI / NPX" code={CLI_CONNECT} />
+          </ArticleSection>
+
+          <ArticleSection id="verify-receipt" title="Verify a receipt">
+            <Prose>Sign a receipt with a local test key and check it against a set of keys you trust. This is the same check a finance team or a counterparty would run.</Prose>
             <CodeBlock label="LOCAL TEST / TYPESCRIPT" code={RECEIPT} />
             <StatusNote label="Runtime + key handling">
               <Code>Buffer</Code> is Node-only: in a browser, encode the public key as unpadded base64url yourself, since alma-core does not export a helper for it yet. Use a production KMS, not this local test key. No
@@ -171,64 +189,50 @@ export default function DevelopersPage() {
             </StatusNote>
           </ArticleSection>
 
-          <ArticleSection id="packages" title="Small packages, explicit responsibilities">
-            <RefTable columns={["Package", "What it provides", "Source / status"]} rows={PACKAGES} />
-            <Prose>The command line does the first steps for an agent you already run, from its folder:</Prose>
-            <CodeBlock label="CLI / NPX" code={CLI_CONNECT} />
-          </ArticleSection>
-
           <ArticleSection id="manifest" title="Put policy beside your agent">
-            <Prose>The manifest package parses and compiles YAML. Keep identity, capabilities and counterparty requirements readable and versioned.</Prose>
+            <Prose>A YAML file states who the agent acts for and what it may spend. Keep it in the agent’s repository and review changes like code.</Prose>
             <CodeBlock label="ALMA.YAML / AGENT MANIFEST" code={MANIFEST_YAML} />
             <CodeBlock label="PARSE + COMPILE / TYPESCRIPT" code={MANIFEST_COMPILE} />
             <p className="text-sm leading-relaxed text-ink-soft">
               The thresholds are one application’s choice, not protocol defaults. Compiling produces plain objects and makes no network calls: applying them is the caller’s job. The schema is in{" "}
-              <SmartLink href={githubPath("packages/alma-manifest/src")} className={link}>
-                packages/alma-manifest ↗
-              </SmartLink>
-              .
+              <InlineLink href={githubPath("packages/alma-manifest/src")}>packages/alma-manifest</InlineLink>.
             </p>
+          </ArticleSection>
+
+          <ArticleSection id="packages" title="Small packages, explicit responsibilities">
+            <RefTable columns={["Package", "What it provides", "Source / version"]} rows={packages(versions)} />
           </ArticleSection>
 
           <ArticleSection id="api-reference" title="Reference, without false readiness">
             <StatusNote label="API reference · not generated yet">
               There is no generated API reference yet. Until there is, read the exported types in{" "}
-              <SmartLink href={`${GITHUB_URL}/blob/develop/packages/alma-core/src/index.ts`} className={link}>
-                alma-core’s source ↗
-              </SmartLink>
-              , each package’s README, and the{" "}
-              <SmartLink href={githubPath("spec/alma-v1")} className={link}>
-                draft spec ↗
-              </SmartLink>
-              .
+              <InlineLink href={`${GITHUB_URL}/blob/develop/packages/alma-core/src/index.ts`}>alma-core’s source</InlineLink>, each package’s README, and the <InlineLink href={SPEC_URL}>draft spec</InlineLink>.
             </StatusNote>
           </ArticleSection>
 
-          <ArticleSection id="going-further" title="Going further">
-            <div className="grid gap-5 md:grid-cols-2">
-              <Card eyebrow="NO ACCOUNT" title="Local protocol">
-                Use alma-core to model identity, check delegations and verify evidence. Rank agents with your own rules.
-              </Card>
-              <Card eyebrow="OPTIONAL / ADASOULS" title="Hosted enforcement">
-                Payments, policies, issued receipts and marketplace access through the SDK and the MCP server. @adasouls/sdk v0.5 and @adasouls/mcp v0.4 are on npm. The hosted API is not open yet.
-              </Card>
-            </div>
+          <ArticleSection id="going-further" title="From the protocol to enforcement">
+            <Prose>
+              The local library describes authority and verifies evidence. To have limits enforced across wallets and providers for a whole team, use the hosted AdaSouls layer. It is on a waitlist.
+            </Prose>
             <p>
-              <ArrowLink href="https://www.adasouls.io/developers">AdaSouls Developers ↗</ArrowLink>
+              <ButtonLink href={ADASOULS_TEAMS_URL}>AdaSouls for teams</ButtonLink>
+            </p>
+            <p className="text-sm leading-relaxed text-ink-soft">
+              @adasouls/sdk {versions.sdk} and @adasouls/mcp {versions.mcp} are on npm. The hosted API is not open yet.
             </p>
           </ArticleSection>
 
           <ArticleSection id="contributing" title="Contribute to the protocol">
             <Prose>
-              Open{" "}
-              <SmartLink href={`${GITHUB_URL}/issues`} className={link}>
-                issues ↗
-              </SmartLink>
-              , propose spec changes and include changesets for versioned releases. The code is MIT licensed. Discuss interoperability and evidence semantics in the open.
+              Open <InlineLink href={ISSUES_URL}>issues</InlineLink>, propose spec changes and include changesets for versioned releases. The code is MIT licensed. Discuss interoperability and evidence semantics in the open.
             </Prose>
             <StatusNote label="Security reporting · pending">
               The repository has no SECURITY.md and no private reporting route yet. Do not publish sensitive security details in a public issue.
             </StatusNote>
+          </ArticleSection>
+
+          <ArticleSection id="faq" title="FAQ">
+            <Faq items={FAQ} />
           </ArticleSection>
         </DocLayout>
       </main>

@@ -1,5 +1,5 @@
 import Link from "next/link";
-import type { ReactNode } from "react";
+import { Fragment, type ReactNode } from "react";
 
 const isExternal = (href: string) => href.startsWith("http");
 
@@ -25,11 +25,55 @@ const BUTTON_LOOKS = {
   light: "bg-white text-[#432073] hover:bg-lavender",
 };
 
-/** The site's buttons: the purple one for the main action, the white one beside it, and `light` for the dark band. */
+/**
+ * The arrow that follows a link's label: to the right for a page of this
+ * site, up and out for one that leaves it. Drawn in the text's colour.
+ */
+export function ArrowIcon({ external, className = "size-4" }: { external?: boolean; className?: string }) {
+  return (
+    <svg aria-hidden viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" className={`shrink-0 ${className}`}>
+      {external ? <path d="M4.5 11.5 11.5 4.5M5.5 4.5h6v6" /> : <path d="M2.75 8h10.5M9 3.75 13.25 8 9 12.25" />}
+    </svg>
+  );
+}
+
+/** The tick that closes a chain of steps. */
+export function CheckIcon({ className = "size-4" }: { className?: string }) {
+  return (
+    <svg aria-hidden viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" className={`shrink-0 ${className}`}>
+      <path d="M3 8.5 6.5 12 13 4.5" />
+    </svg>
+  );
+}
+
+const INLINE_ICON = "inline size-[0.95em] align-[-0.1em]";
+
+/** Text written with " → " between its parts, drawn with the arrow icon instead. */
+export function Arrows({ text }: { text: string }) {
+  return text.split(" → ").map((part, i) => (
+    <Fragment key={i}>
+      {i > 0 && <ArrowIcon className={`mx-1 ${INLINE_ICON}`} />}
+      {part}
+    </Fragment>
+  ));
+}
+
+/** A link inside running text. One that leaves the site carries the outward arrow. */
+export function InlineLink({ href, children }: { href: string; children: ReactNode }) {
+  return (
+    <SmartLink href={href} className="font-bold text-violet hover:underline">
+      {children}
+      {isExternal(href) && <ArrowIcon external className={`ml-0.5 ${INLINE_ICON}`} />}
+    </SmartLink>
+  );
+}
+
+/** The site's buttons: the purple one for the main action, the white one beside it, and `light` for the dark band. Each ends in its arrow. */
 export function ButtonLink({ href, variant = "primary", children }: { href: string; variant?: keyof typeof BUTTON_LOOKS; children: ReactNode }) {
   return (
     <SmartLink href={href} className={`inline-flex min-h-11 items-center justify-center gap-2 whitespace-nowrap rounded-lg px-4 py-2.5 text-sm font-extrabold transition-colors ${BUTTON_LOOKS[variant]}`}>
       {children}
+      <ArrowIcon external={isExternal(href)} />
     </SmartLink>
   );
 }
@@ -46,11 +90,12 @@ export function Eyebrow({ children, tone = "purple", pill }: { children: ReactNo
   );
 }
 
-/** A text link in the accent colour, with its arrow written in the label. */
+/** A text link in the accent colour, followed by its arrow. */
 export function ArrowLink({ href, children }: { href: string; children: ReactNode }) {
   return (
     <SmartLink href={href} className="inline-flex min-h-11 items-center gap-2 text-sm font-extrabold text-violet hover:underline">
       {children}
+      <ArrowIcon external={isExternal(href)} />
     </SmartLink>
   );
 }
@@ -110,4 +155,35 @@ export function RefTable({ columns, rows }: { columns: string[]; rows: ReactNode
       ))}
     </div>
   );
+}
+
+export interface FaqItem {
+  q: string;
+  a: string;
+}
+
+/** Questions and their answers, all open: nothing to click, and a crawler reads what a visitor reads. */
+export function Faq({ items }: { items: FaqItem[] }) {
+  return (
+    <dl className="w-full overflow-hidden rounded-card border border-line bg-white">
+      {items.map((item, i) => (
+        <div key={item.q} className={`px-5 py-5 ${i > 0 ? "border-t border-line-soft" : ""}`}>
+          <dt className="text-lg font-extrabold leading-snug tracking-tight text-ink">{item.q}</dt>
+          <dd className="mt-1.5 max-w-[760px] text-base leading-relaxed text-ink-soft">{item.a}</dd>
+        </div>
+      ))}
+    </dl>
+  );
+}
+
+/** The same questions as schema.org structured data. */
+export const faqJsonLd = (items: FaqItem[]) => ({
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: items.map((item) => ({ "@type": "Question", name: item.q, acceptedAnswer: { "@type": "Answer", text: item.a } })),
+});
+
+/** Structured data for search engines. "<" is escaped so the JSON can't close the script element. */
+export function JsonLd({ data }: { data: object }) {
+  return <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(data).replace(/</g, "\\u003c") }} />;
 }

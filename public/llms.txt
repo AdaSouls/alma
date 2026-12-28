@@ -1,0 +1,18 @@
+# ALMA Protocol by AdaSouls
+
+> ALMA Protocol by AdaSouls is an open, MIT-licensed standard for what an AI agent may spend, on whose behalf, and the signed proof of what it did. Works with any wallet or payment provider.
+
+ALMA Protocol is developed by AdaSouls. It is not related to the Alma desktop agent client or to the ALMA agent-memory libraries.
+
+## Pages
+
+- [Home](https://alma.adasouls.io/): what the protocol is, the five questions it answers about an agent, what it leaves to wallets and custodians, and how to try it locally.
+- [Protocol](https://alma.adasouls.io/protocol): the specification: subjects, principals, delegations that carry spending authority, credentials, relationships, economic intent, revocation and interoperability.
+- [Reputation](https://alma.adasouls.io/reputation): how signed receipts, confirmations and an append-only log become evidence an application can set its own policy over.
+- [Developers](https://alma.adasouls.io/developers): quickstart, putting limits on an agent you already run, verifying a receipt, the agent manifest and the packages.
+
+## Source
+
+- [Repository](https://github.com/AdaSouls/alma): the specification and the reference packages, MIT licensed.
+- [Specification](https://github.com/AdaSouls/alma/tree/develop/spec/alma-v1): draft spec alma/v1.
+- [ALMA Verifier](https://github.com/AdaSouls/alma-verifier): command-line tool that checks an agent's identity, authority, limits and custody, and reports what enforces them. ALMA itself does not enforce limits: the wallet, custodian or chain does.

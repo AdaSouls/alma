@@ -35,10 +35,15 @@
 @layer base {
   html {
     scroll-behavior: smooth;
-    /* An anchor lands below the sticky navigation. */
-    scroll-padding-top: 100px;
+    /* An anchor lands below the sticky navigation: this is its height. Keep it no taller than the header, or Next treats the top of a new page as out of view. */
+    scroll-padding-top: 76px;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
+  }
+
+  /* A little air between the navigation and a section reached by its anchor. */
+  [id] {
+    scroll-margin-top: 24px;
   }
 
   body {

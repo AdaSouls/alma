@@ -1,4 +1,15 @@
-# ALMA
+# ALMA Protocol
+
+**Portable spending authority for AI agents.** An open protocol by AdaSouls.
+
+ALMA describes an AI agent as an economic actor: who it acts for, what it may spend and the signed proof of what it did. The format is readable by any wallet, payment provider or counterparty. ALMA does not hold funds or enforce limits; wallets, custodians and chains do.
+
+- Website: [alma.adasouls.io](https://alma.adasouls.io)
+- Hosted control layer for teams: [adasouls.io](https://www.adasouls.io)
+- Spec: `alma/v1` (draft)
+- License: MIT
+
+Not related to the Alma desktop agent client or to the ALMA agent-memory libraries.
 
 ALMA provides persistent identity, verifiable credentials, delegated authority, relationships, and economic reputation across digital and financial systems.
 

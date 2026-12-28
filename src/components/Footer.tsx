@@ -1,6 +1,6 @@
 import Link from "next/link";
-import { GITHUB_URL, SPEC, npmUrl } from "@/lib/site";
-import { CONTAINER } from "./ui";
+import { CHANGELOG_URL, DISAMBIGUATION, GITHUB_URL, ISSUES_URL, SPEC_URL, npmUrl } from "@/lib/site";
+import { AdaSouls, ArrowIcon, CONTAINER, Linked } from "./ui";
 
 type FooterLink = { label: string; href: string };
 const external = (href: string) => href.startsWith("http");
@@ -12,29 +12,22 @@ const COLUMNS: { title: string; links: FooterLink[] }[] = [
     links: [
       { label: "Overview", href: "/protocol" },
       { label: "Reputation", href: "/reputation" },
-      { label: "Spec on GitHub ↗", href: `${GITHUB_URL}/tree/develop/spec/alma-v1` },
+      { label: "Spec on GitHub", href: SPEC_URL },
     ],
   },
   {
     title: "Build",
     links: [
       { label: "Developers", href: "/developers" },
-      { label: "GitHub ↗", href: GITHUB_URL },
-      { label: "npm ↗", href: npmUrl("@adasouls/alma-core") },
+      { label: "GitHub", href: GITHUB_URL },
+      { label: "npm", href: npmUrl("@adasouls/alma-core") },
     ],
   },
   {
     title: "Project",
     links: [
-      { label: "Changelog on GitHub ↗", href: `${GITHUB_URL}/blob/develop/packages/alma-core/CHANGELOG.md` },
-      { label: "Issues ↗", href: `${GITHUB_URL}/issues` },
-    ],
-  },
-  {
-    title: "AdaSouls",
-    links: [
-      { label: "adasouls.io ↗", href: "https://www.adasouls.io" },
-      { label: "Developers ↗", href: "https://www.adasouls.io/developers" },
+      { label: "Changelog on GitHub", href: CHANGELOG_URL },
+      { label: "Issues", href: ISSUES_URL },
     ],
   },
 ];
@@ -48,7 +41,7 @@ export function Footer() {
             <p className="text-3xl font-extrabold leading-tight tracking-[-.055em] text-ink">ALMA</p>
             <p className="mt-3 text-sm leading-relaxed">Identity is persistent. Authority is delegated. Reputation is earned. Trust is contextual.</p>
           </div>
-          <div className="grid flex-1 grid-cols-2 gap-6 text-sm sm:grid-cols-4">
+          <div className="grid flex-1 grid-cols-2 gap-6 text-sm sm:grid-cols-3">
             {COLUMNS.map((column) => (
               <div key={column.title}>
                 <p className="mb-1 font-mono text-xs font-semibold uppercase leading-[2.3] tracking-[.14em] text-eyebrow">{column.title}</p>
@@ -56,8 +49,9 @@ export function Footer() {
                   {column.links.map((link) => (
                     <li key={link.label} className="font-semibold leading-[2.3]">
                       {external(link.href) ? (
-                        <a href={link.href} target="_blank" rel="noreferrer" className="hover:text-purple-dark">
+                        <a href={link.href} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1.5 hover:text-purple-dark">
                           {link.label}
+                          <ArrowIcon external className="size-3.5" />
                         </a>
                       ) : (
                         <Link href={link.href} className="hover:text-purple-dark">
@@ -72,7 +66,10 @@ export function Footer() {
           </div>
         </div>
         <div className="h-px w-full bg-line" />
-        <p className="text-sm leading-relaxed text-ink-soft">ALMA is an open protocol by AdaSouls · MIT licensed · Draft spec {SPEC}</p>
+        <p className="text-sm leading-relaxed text-ink-soft">ALMA Protocol is an open protocol by <AdaSouls />. MIT licensed.
+          <br />
+          <Linked text={DISAMBIGUATION} />
+        </p>
       </div>
     </footer>
   );

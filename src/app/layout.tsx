@@ -1,18 +1,16 @@
 import type { Metadata } from "next";
+import { Header } from "@/components/Header";
 import { manrope } from "@/lib/fonts";
-import { SITE_URL } from "@/lib/site";
+import { SITE_DESCRIPTION, SITE_NAME, SITE_TITLE, SITE_URL } from "@/lib/site";
 import "./globals.css";
-
-const TITLE = "ALMA · Know what your agents can spend.";
-const DESCRIPTION = "On every rail.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: TITLE,
-    template: "%s · ALMA",
+    default: SITE_TITLE,
+    template: `%s · ${SITE_NAME}`,
   },
-  description: DESCRIPTION,
+  description: SITE_DESCRIPTION,
   alternates: { canonical: "/" },
   icons: {
     icon: [
@@ -23,12 +21,12 @@ export const metadata: Metadata = {
   },
   openGraph: {
     type: "website",
-    siteName: "ALMA",
+    siteName: SITE_NAME,
     url: SITE_URL,
-    title: TITLE,
-    description: DESCRIPTION,
+    title: SITE_TITLE,
+    description: SITE_DESCRIPTION,
     // Link previews (WhatsApp and others) use this, not the favicon. Its dark background is fixed on purpose.
-    images: [{ url: "/brand/alma-open-graph.png", type: "image/png", width: 1200, height: 630, alt: "ALMA" }],
+    images: [{ url: "/brand/alma-open-graph.png", type: "image/png", width: 1200, height: 630, alt: SITE_NAME }],
   },
   twitter: { card: "summary_large_image", images: ["/brand/alma-open-graph.png"] },
 };
@@ -36,7 +34,11 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en" className={manrope.variable}>
-      <body className="font-sans antialiased">{children}</body>
+      <body className="font-sans antialiased">
+        {/* The header lives here, not in each page: on navigation Next scrolls the page it swapped in to the top, and a sticky header inside that page throws the measurement off. */}
+        <Header />
+        {children}
+      </body>
     </html>
   );
 }

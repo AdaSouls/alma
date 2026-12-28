@@ -1,7 +1,7 @@
 {
   "name": "@adasouls/alma-manifest",
   "version": "0.3.0",
-  "description": "Agent Manifest: a portable declarative YAML configuration for an ALMA agent (identity, capabilities, authority, integrations), schema + parser/compiler.",
+  "description": "Declare an AI agent’s owner and spending limits in YAML. Parser and compiler for ALMA Protocol.",
   "type": "module",
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",

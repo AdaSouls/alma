@@ -30,11 +30,11 @@
   "dependencies": {
     "@adasouls/alma-core": "*",
     "yaml": "^2.6.0",
-    "zod": "^3.23.8"
+    "zod": "^4.6.7"
   },
   "devDependencies": {
     "typescript": "^5.6.0",
-    "vitest": "^2.1.0"
+    "vitest": "^4.1.11"
   },
   "license": "MIT"
 }
